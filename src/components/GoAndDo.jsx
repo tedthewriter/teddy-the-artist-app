@@ -29,7 +29,7 @@ const schedule = {
   weekly: ['Go to the temple', 'Do family history work'],
 }
 
-export function GoAndDoContents({ userId, onOpenArt, onOpenCbtWorkbook, onOpenSelfLove }) {
+export function GoAndDoContents({ userId, onOpenArt, onOpenCbtWorkbook, onOpenSelfLove, afterWeekly }) {
   const checklist = useDailyChecklist(userId, 'go-and-do')
   return <>
       <section className="go-and-do-section" aria-labelledby="schedule-heading">
@@ -56,6 +56,8 @@ export function GoAndDoContents({ userId, onOpenArt, onOpenCbtWorkbook, onOpenSe
         <p className="support-note">“Do family history work” opens FamilySearch Family Tree. Install the Family Tree app to open it there; your phone may open the website instead depending on its link settings.</p>
         <p className="support-note">“Read scriptures” opens Gospel Library. The Gospel Library app needs to be installed on this phone.</p>
       </section>
+
+      {afterWeekly}
 
       <section className="go-and-do-section" aria-labelledby="options-heading">
         <h2 id="options-heading">Options</h2>

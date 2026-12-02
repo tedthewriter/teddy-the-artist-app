@@ -7,7 +7,8 @@ import SkillsLibrary from './SkillsLibrary'
 import AffirmationsLibrary from './AffirmationsLibrary'
 import AlignmentsLibrary from './AlignmentsLibrary'
 import GoalsVision from './GoalsVision'
-import Goals from './Goals'
+import Goals, { FocusGoals } from './Goals'
+import useGoals from './useGoals'
 import MindfulnessLibrary from './MindfulnessLibrary'
 import MindfulnessBingo from './MindfulnessBingo'
 import ArtLibrary from './ArtLibrary'
@@ -48,6 +49,8 @@ export default function HomeScreen({ userId, onSignOut }) {
       window.removeEventListener('focus', migrate)
     }
   }, [userId])
+  const goalModel = useGoals(userId)
+  const [initialGoalId, setInitialGoalId] = useState(null)
   const [view, setView] = useState('home')
   const [initialItem, setInitialItem] = useState(null)
   const [content, setContent] = useState([])
@@ -392,6 +395,7 @@ export default function HomeScreen({ userId, onSignOut }) {
     }
 
     if (pathway.title === 'Goals') {
+      setInitialGoalId(null)
       setView('goals')
       window.scrollTo({ top: 0, behavior: 'smooth' })
       return
@@ -540,7 +544,7 @@ export default function HomeScreen({ userId, onSignOut }) {
   }
 
   if (view === 'goals') {
-    return <Goals onBack={() => setView('home')} />
+    return <Goals key={`${userId || 'preview'}:${initialGoalId || 'list'}`} model={goalModel} initialGoalId={initialGoalId} onBack={() => setView('home')} />
   }
 
   if (view === 'today-plan') {
@@ -589,6 +593,7 @@ export default function HomeScreen({ userId, onSignOut }) {
 
       <div className="home-go-and-do">
         <GoAndDoContents key={userId || 'preview'} userId={userId}
+          afterWeekly={<FocusGoals goals={goalModel.goals} onOpen={id => { setInitialGoalId(id); setView('goals'); window.scrollTo(0, 0) }} />}
           onOpenArt={() => { setView('art'); window.scrollTo(0, 0) }}
           onOpenCbtWorkbook={() => openCbtWorkbook()}
           onOpenSelfLove={() => openSelfLove()} />

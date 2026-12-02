@@ -466,3 +466,20 @@ button.checklist-content, a.checklist-content { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
+
+.goal-open { width: 100%; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.goal-open strong { display: block; font-family: Georgia, serif; font-size: 1.08rem; overflow-wrap: anywhere; }
+.goal-hint { display: block; margin-top: 6px; color: var(--muted); font-size: .76rem; }
+.goal-focus-badge { display: inline-block; margin-top: 7px; padding: 4px 8px; border-radius: 8px; background: #e9e0f3; color: #72568a; font-size: .72rem; font-weight: 700; }
+.goal-add { margin-bottom: 16px; }
+.goal-editor { padding: 18px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); }
+.goal-editor h2 { margin-top: 0; font-family: Georgia, serif; }
+.goal-editor > label { display: block; margin: 16px 0 7px; font-weight: 650; font-size: .85rem; }
+.goal-editor > input, .goal-editor textarea { width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: white; color: var(--ink); font: inherit; font-size: 16px; }
+.goal-editor textarea { resize: vertical; }
+.goal-editor > .goal-focus-toggle { display: flex; gap: 10px; align-items: center; min-height: 44px; }
+.goal-focus-toggle input { width: 22px; height: 22px; accent-color: var(--sage-dark); flex-shrink: 0; }
+.goal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.goal-actions button { flex: 1; }
+.focus-goals .goals-list { margin-top: 12px; }
+.goal-open:focus-visible { outline: 3px solid var(--sage); outline-offset: 3px; }
