@@ -25,33 +25,32 @@ const ideas = [
 ]
 
 const schedule = {
-  daily: ['Plan my day', 'Read scriptures', 'Make art', 'Move', 'Journal', '7 Week CBT workbook', 'Self-love workbook'],
-  weekly: ['Go to the temple', 'Do family history work'],
+  daily: ['Plan my day', 'Read scriptures', 'Make art', 'Move', 'Journal', 'Do family history work'],
+  weekly: ['Go to the temple', '7 Week CBT workbook', 'Self-love workbook'],
 }
 
 export function GoAndDoContents({ userId, onOpenArt, onOpenCbtWorkbook, onOpenSelfLove, afterWeekly }) {
   const checklist = useDailyChecklist(userId, 'go-and-do')
+  function renderScheduleItem(item) {
+    return (
+            <ChecklistRow key={item} title={item} checklist={checklist}
+              href={item === 'Do family history work' ? familyTreeUrl : item === 'Plan my day' ? calendarUrl : item === 'Read scriptures' ? gospelLibraryUrl : item === 'Journal' ? notesUrl : undefined}
+              onClick={item === 'Make art' ? onOpenArt : item === '7 Week CBT workbook' ? onOpenCbtWorkbook : item === 'Self-love workbook' ? onOpenSelfLove : undefined}>
+              <span className="schedule-item-icon" aria-hidden="true"><Icon name={item === 'Do family history work' || item === 'Go to the temple' ? 'people' : item === 'Plan my day' ? 'calendar' : item === '7 Week CBT workbook' ? 'thought' : item === 'Self-love workbook' ? 'heart' : item === 'Make art' ? 'palette' : item === 'Read scriptures' || item === 'Journal' ? 'journal' : 'check'} size={19} /></span>
+            </ChecklistRow>
+    )
+  }
   return <>
       <section className="go-and-do-section" aria-labelledby="schedule-heading">
         <h2 id="schedule-heading">Schedule</h2>
         <p>Gentle anchors to return to during the day and week.</p>
         <h3>Daily</h3>
         <div className="art-ideas">
-          {schedule.daily.map(item => (
-            <ChecklistRow key={item} title={item} checklist={checklist}
-              href={item === 'Plan my day' ? calendarUrl : item === 'Read scriptures' ? gospelLibraryUrl : item === 'Journal' ? notesUrl : undefined}
-              onClick={item === 'Make art' ? onOpenArt : item === '7 Week CBT workbook' ? onOpenCbtWorkbook : item === 'Self-love workbook' ? onOpenSelfLove : undefined}>
-              <span className="schedule-item-icon" aria-hidden="true"><Icon name={item === 'Plan my day' ? 'calendar' : item === '7 Week CBT workbook' ? 'thought' : item === 'Self-love workbook' ? 'heart' : item === 'Make art' ? 'palette' : item === 'Read scriptures' || item === 'Journal' ? 'journal' : 'check'} size={19} /></span>
-            </ChecklistRow>
-          ))}
+          {schedule.daily.map(renderScheduleItem)}
         </div>
         <h3>Weekly</h3>
         <div className="art-ideas">
-          {schedule.weekly.map(item => (
-            <ChecklistRow key={item} title={item} checklist={checklist} href={item === 'Do family history work' ? familyTreeUrl : undefined}>
-              <span className="schedule-item-icon" aria-hidden="true"><Icon name="people" size={19} /></span>
-            </ChecklistRow>
-          ))}
+          {schedule.weekly.map(renderScheduleItem)}
         </div>
         <p className="support-note">“Do family history work” opens FamilySearch Family Tree. Install the Family Tree app to open it there; your phone may open the website instead depending on its link settings.</p>
         <p className="support-note">“Read scriptures” opens Gospel Library. The Gospel Library app needs to be installed on this phone.</p>
