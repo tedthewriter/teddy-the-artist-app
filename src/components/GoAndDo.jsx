@@ -10,8 +10,8 @@ const optionAppLinks = {
   'Listen to music on Spotify': 'spotify://',
   'Listen to a podcast on Spotify': 'spotify://',
 }
-// FamilySearch's iOS app-site association includes the exact /tree path.
-const familyTreeUrl = 'https://www.familysearch.org/tree'
+// FamilySearch registers this exact universal-link path for its Get Involved app.
+const getInvolvedUrl = 'https://www.familysearch.org/getinvolved/opportunities'
 
 const ideas = [
   'Take a nap',
@@ -34,7 +34,7 @@ export function GoAndDoContents({ userId, onOpenArt, onOpenCbtWorkbook, onOpenSe
   function renderScheduleItem(item) {
     return (
             <ChecklistRow key={item} title={item} checklist={checklist}
-              href={item === 'Do family history work' ? familyTreeUrl : item === 'Plan my day' ? calendarUrl : item === 'Read scriptures' ? gospelLibraryUrl : item === 'Journal' ? notesUrl : undefined}
+              href={item === 'Do family history work' ? getInvolvedUrl : item === 'Plan my day' ? calendarUrl : item === 'Read scriptures' ? gospelLibraryUrl : item === 'Journal' ? notesUrl : undefined}
               onClick={item === 'Make art' ? onOpenArt : item === '7 Week CBT workbook' ? onOpenCbtWorkbook : item === 'Self-love workbook' ? onOpenSelfLove : undefined}>
               <span className="schedule-item-icon" aria-hidden="true"><Icon name={item === 'Do family history work' || item === 'Go to the temple' ? 'people' : item === 'Plan my day' ? 'calendar' : item === '7 Week CBT workbook' ? 'thought' : item === 'Self-love workbook' ? 'heart' : item === 'Make art' ? 'palette' : item === 'Read scriptures' || item === 'Journal' ? 'journal' : 'check'} size={19} /></span>
             </ChecklistRow>
@@ -52,7 +52,7 @@ export function GoAndDoContents({ userId, onOpenArt, onOpenCbtWorkbook, onOpenSe
         <div className="art-ideas">
           {schedule.weekly.map(renderScheduleItem)}
         </div>
-        <p className="support-note">“Do family history work” opens FamilySearch Family Tree. Install the Family Tree app to open it there; your phone may open the website instead depending on its link settings.</p>
+        <p className="support-note">“Do family history work” opens FamilySearch Get Involved. Install the Get Involved app to open it there; your phone may open the website instead depending on its link settings.</p>
         <p className="support-note">“Read scriptures” opens Gospel Library. The Gospel Library app needs to be installed on this phone.</p>
       </section>
 
